@@ -1,6 +1,9 @@
 import Layout from '../layouts/LessonLayout.astro';
 
+
+
 export const schedule_all = [
+	{ date: "2027-02-16", speaker: "Alexandros Graikos", website: "https://alexgraikos.github.io/", title: "On the spectral properties of generative denoiser Jacobians", abstract: "Generative denoising models, such as diffusion and flow-matching, learn to sample from complex distributions by training a deep neural network denoiser to recover clean data from noise-corrupted samples. While such models are typically compared on the quality of their synthesized samples, these metrics provide limited insight into how the underlying denoiser, which drives generation, differs. In this work, we propose to analyze the spectrum of the denoiser Jacobian as a tool to characterize these differences. Across pre-trained denoising models, we observe that better generative performance is associated with larger Jacobian eigenvalues. Motivated by this, we introduce a regularization scheme that controls the Jacobian spectrum by training the denoiser on perturbed inputs, with perturbations suppressing or amplifying Jacobian responses. On ImageNet, we test whether directly modifying the Jacobian spectral properties leads to improved generations. Our findings suggest that denoisers benefit from both strengthening responses along data-relevant principal eigen-directions and suppressing the noisy, data-irrelevant ones. This establishes the denoiser Jacobian as a useful tool for identifying differences between generative denoising models." },
 	{ date: "2027-02-02", speaker: "Anand Jerry George", website: "https://scholar.google.com/citations?user=jrRVuhkAAAAJ&hl=en", title: "TBA", abstract: "TBA" },
 	{ date: "2027-01-19", speaker: "No talk", website: "", title: "ICML break", abstract: "" },
 	{ date: "2027-01-05", speaker: "No talk", website: "", title: "Winter break", abstract: "" },
