@@ -9,7 +9,7 @@ export const schedule_all = [
 	{ date: "2027-01-05", speaker: "No talk", website: "", title: "Winter break", abstract: "" },
 	{ date: "2026-12-08", speaker: "No talk", website: "", title: "NeurIPS break", abstract: "" },
 	{ date: "2026-12-01", speaker: "No talk", website: "", title: "Break", abstract: "" },
-	{ date: "2026-11-24", speaker: "Chiara Roverato", website: "https://mila.quebec/en/directory/chiara-roverato", title: "", abstract: "TBA" },
+	{ date: "2026-11-24", speaker: "Chiara Roverato", website: "https://mila.quebec/en/directory/chiara-roverato", title: "PhyloCladeDiff: Discrete Diffusion for Generative Phylogenetic Inference", abstract: "Phylogenetic inference aims to reconstruct the evolutionary relationships among species from DNA or protein sequence data. Despite its long history and broad applications, accurately modeling phylogenetic tree distributions remains challenging due to the combinatorial explosion of possible topologies. Conventionally, practitioners obtain posteriors over the phylogenetic tree of species using MCMC or variational inference methods. However, such likelihood-based methods are only tractable for simple evolutionary models with restrictive assumptions. For more complex and realistic evolutionary models, conventional methods are prohibitively expensive or even impossible. Simulation-based models avoid these assumptions while enabling a fast and amortized inference. In this work, we introduce PhyloCladeDiff, a simulation-based method leveraging discrete diffusion. By introducing a novel representation of the phylogenetic tree, we are able to efficiently sample from the posterior without sacrificing performance." },
 	{ date: "2026-11-17", speaker: "Antoine Gonon", website: "https://agonon.github.io/", title: "Understanding and Benchmarking Discrete Diffusion Language Models", abstract: "What do discrete diffusion language models learn, and at what computational cost? I will first discuss support-before-frequency learning through theory and experiments, and then introduce speedrun-DLM, a benchmark comparing training recipes at a nanoGPT scale." },
 	{ date: "2026-11-10", speaker: "Emma Finn", website: "https://emmafinn314.github.io/", title: "Where the Score Lives: A Wavelet View of Diffusion ", abstract: "Score-based generative models have had remarkable success over the last decade in generating a diverse set of visually plausible images, although theory predicts that an ideal denser should memorise the training set. A variety of approaches to understanding why diffusion models are able to generalise, including gaussian inductive biases, locality arising from architecture or data statistics, and the spectral properties of natural images have made progress towards understanding this paradox. We take inspiration from all three approaches and propose an analytically solvable parameterization of the score using wavelets, which allow us to encode a variety of inductive biases and investigate and evaluate hypotheses about how such inductive biases contribute to denoising performance. In particular, we formulate an analytically solvable expansion of the score function in a 2D orthogonal wavelet basis. We derive interpretable optimal score functions in terms of the moments of the data distribution.  Our score machine is flexible enough to partially mimic the relevant inductive biases of multiple architectures taking a step towards understanding why different score architectures can exhibit distinct generative behavior." },
 	{ date: "2026-11-03", speaker: "Tony Silveti-Falls", website: "https://tonysf.github.io/", title: "Training Neural Networks at Any Scale With Scion", abstract: "I will discuss non-Euclidean optimization methods for training large neural networks. In recent work, we developed a stochastic family of algorithms based on linear minimization oracles (LMOs) that adapt to problem geometry and unify several existing methods, including spectral optimizers such as Muon, for which we obtain convergence guarantees. This viewpoint leads to Scion and an explicit norm for neural networks that enables hyperparameter transfer across model sizes, while achieving significant speedups on nanoGPT without Adam. I will also discuss new scaling laws using optimization theory that yield the BST rule, BS ~ T^{2/3}, linking batch size, sequence length, and token budget." },
@@ -51,56 +51,70 @@ export const { past, upcoming } = getSplitSchedule();
 		The seminar is a fully remote 45 min presentation, not recorded, and takes place on Tuesdays, 4 PM Paris time.
 	</p>
 
-
-
-
 ### Upcoming talks
 
-<div>
-	{upcoming.map(({ date, speaker, website, title, abstract }) => (
-		<article>
-			<strong >{date}</strong>
+<div class="talks">
+    {upcoming.map(({ date, speaker, website, title, abstract }) => (
+        <article>
+            <strong>{date}</strong>
 
-			<div>
-				{website ? (
-					<a href={website}>{speaker}</a>
-				) : (
-					<span>{speaker}</span>
-				)}
-				<span>: <em>{title}</em></span>
-			</div>
+            <div>
+                {website ? (
+                    <a href={website}>{speaker}</a>
+                ) : (
+                    <span>{speaker}</span>
+                )}
+                <span>: <em>{title}</em></span>
+            </div>
 
-			<details>
-				<summary>Abstract</summary>
-				<p>{abstract}</p>
-			</details>
-		</article>
-	))}
+            {abstract && (
+                <details>
+                    <summary>Abstract</summary>
+                    <p>{abstract}</p>
+                </details>
+            )}
+        </article>
+    ))}
 </div>
 
 
 ### Past talks
 
-<div>
-	{past.map(({ date, speaker, website, title, abstract }) => (
-		<article>
-			<strong >{date}</strong>
+<div class="talks">
+    {past.map(({ date, speaker, website, title, abstract }) => (
+        <article>
+            <strong>{date}</strong>
 
-			<div>
-				{website ? (
-					<a href={website}>{speaker}</a>
-				) : (
-					<span>{speaker}</span>
-				)}
-				<span>: <em>{title}</em></span>
-			</div>
+            <div>
+                {website ? (
+                    <a href={website}>{speaker}</a>
+                ) : (
+                    <span>{speaker}</span>
+                )}
+                <span>: <em>{title}</em></span>
+            </div>
 
-			<details>
-				<summary>Abstract</summary>
-				<p>{abstract}</p>
-			</details>
-		</article>
-	))}
+            {abstract && (
+                <details>
+                    <summary>Abstract</summary>
+                    <p>{abstract}</p>
+                </details>
+            )}
+        </article>
+    ))}
 </div>
+
+
+<style>{`
+    .talks {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .talks article,
+    .talks details {
+        margin: 0;
+    }
+`}</style>
 
 </Layout>
